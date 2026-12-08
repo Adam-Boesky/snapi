@@ -312,7 +312,13 @@ class Sampler(BaseEstimator):  # type: ignore
             return val_x[:num_fits, 0].astype(np.float64), val_x  # Placeholder for actual prediction
         return val_x[:, 0].astype(np.float64), val_x
 
-    def score(self, X: NDArray[np.object_], y: NDArray[np.float64], **kwargs: Mapping[str, Any]) -> float:
+    def score(
+        self,
+        X: NDArray[np.object_],
+        y: NDArray[np.float64],
+        num_fits: Optional[int] = None,
+        **kwargs: Mapping[str, Any],
+    ) -> float:
         """Returns the score of the model.
 
         Parameters
@@ -321,6 +327,10 @@ class Sampler(BaseEstimator):  # type: ignore
             The x data to score.
         y : np.ndarray
             The y data to score.
+        num_fits : int, optional
+            Score only this many fits (posterior draws) instead of all of them,
+            which is faster. Defaults to None: one score per fit, in the same
+            order as the fit parameters.
 
         Returns
         -------
@@ -332,7 +342,7 @@ class Sampler(BaseEstimator):  # type: ignore
 
         # Input validation
         val_x, val_y, _ = self._validate_arrs(X, y)
-        y_pred, _ = self.predict(val_x, num_fits=100)
+        y_pred, _ = self.predict(val_x, num_fits=num_fits)
         return self._reduced_chi_squared(val_x, val_y, y_pred, **kwargs)
 
     def _convert_photometry_to_arrs(
