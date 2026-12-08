@@ -332,7 +332,7 @@ class Sampler(BaseEstimator):  # type: ignore
 
         # Input validation
         val_x, val_y, _ = self._validate_arrs(X, y)
-        y_pred, _ = self.predict(val_x, num_fits=100)
+        y_pred, _ = self.predict(val_x)
         return self._reduced_chi_squared(val_x, val_y, y_pred, **kwargs)
 
     def _convert_photometry_to_arrs(
